@@ -1,8 +1,18 @@
 # 📦 @goodandready/dsh-image-gen
 
-**当前版本：`0.12.38`**（与 `package.json` 同步，#563）
+**当前版本：`0.12.40`**（与 `package.json` 同步，#563）
 
 > 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 50 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 66 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
+
+<table align="center">
+  <tr>
+    <td align="center">
+      ⭐ <strong>如果您喜欢这个插件，请在 GitHub 上为它点亮 Star</strong> — 这能让我知道插件对您有用，并鼓励我继续开发和维护它。
+      <br><br>
+      🐛 <strong>如果您发现 Bug 或希望增加功能</strong>，请使用任意语言在 GitHub 上提交 Issue — 我会评估您的建议，并在后续版本中实现有价值的改进。
+    </td>
+  </tr>
+</table>
 
 ---
 

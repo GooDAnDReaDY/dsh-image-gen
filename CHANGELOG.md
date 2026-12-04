@@ -1,4 +1,17 @@
+## [0.12.40] - 2026-12-04
+
+### Added
+- Added GitHub Star + Issue CTA banner in `README.zh.md` (#589) and `⭐ Star on GitHub` (`settings.starRepo`) CTA link in SettingsCard footer bar (`src/client/90-settings-card.js`) (#591).
+
 ## [0.12.38] - 2026-11-17
+
+## 0.12.39
+
+- Fix(build): пустые `catch` в сгенерированном `lib/client.js` устранены — источники логируют через `console.debug`, а `scripts/build-client.mjs` нормализует пустые catch и `.catch(<param>=>{})` в бандле (preflight FAIL=0) (Fixes: #584).
+- Fix(scripts): пустой `catch(e){}` в `scripts/publish-github.sh` теперь сообщает об ошибке разбора.
+- Refactor: `lib/security.js` 822 → 738 строк, санитайзеры SVG/CSS вынесены в `lib/svg-sanitize.js`; `lib/providers.js` 815 → 796, lossless-JSON вынесен в `lib/providers/json-safe.js` (Fixes: #586).
+- Chore: удалены мёртвые экспорты `getProviderCallState` и `getLiveProgressStats` вместе с test-only покрытием (Fixes: #585).
+- Docs: кириллица в slug-регексе задокументирована как функциональные данные промпта, а не UI-локализация (Fixes: #587).
 
 ### Fixed
 - **Patch-Only Release Validator (#568)**: `pack-check` now mechanically enforces the documented patch-only rule — the package version must be exactly one patch increment above the highest published tag (or a clean minor-line start); larger jumps fail the build. The byte-identical `0.11.15`/`0.11.16` CHANGELOG duplicate was removed.
