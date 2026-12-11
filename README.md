@@ -270,6 +270,14 @@
 * **Comprehensive Localization (#201)**: Added 100% dictionary coverage for all provider credentials, endpoints, and field hints in English and Russian.
 * **Robust Slot Mounting**: Implemented `registerFirst` helper with graceful fallback between `settings.plugin.item` and `settings.section`.
 
+## 🧭 Auto Routing, Diagnostics & Budget
+
+- **Auto provider/model**: pick `Auto` in the composer pill or Studio; the semantic router chooses a provider and model from the live model registry, and the result card shows `Auto → provider/model` with the routing rationale.
+- **Provider diagnostics**: Settings → Diagnostics runs an explicit, on-demand health check for all eight providers (auth, reachability, model availability) with per-provider latency and messages; nothing is probed when the tab opens.
+- **Budget dashboard**: Settings → Budget shows today and 7-day spend, progress against the daily budget, the top providers/models and the most expensive recent generations, derived from the durable generation history.
+- **Gallery search & favorites**: the sidebar gallery filters by prompt, provider and model, sorts by recency, stars images locally and reopens them in Studio with one click.
+- **Registry-backed model choice**: `select_image_model` reports size/count-aware total cost estimates, and instruction editing routes to edit-capable models — FLUX Kontext on FAL and Gemini 2.5 Flash Image — alongside the existing inpaint/img2img paths.
+
 ## 🎨 Supported Generation Backends
 
 * **`fal`** (Default): FAL.ai queue for FLUX.1, SDXL, Clarity Upscaler, and BiRefNet.

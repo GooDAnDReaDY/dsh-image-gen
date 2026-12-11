@@ -1,3 +1,16 @@
+## [0.12.43] - 2026-12-11
+
+### Added
+- **Auto Provider/Model Routing (#626)**: `Auto` is available in the composer provider pill, Studio and settings. The semantic router selects a provider/model from the live registry, and generation cards show `Auto → provider/model` with the routing rationale.
+- **Provider Diagnostics Tab (#627)**: Settings → Diagnostics runs an explicit, on-demand check for all eight providers with per-provider state, latency and message; nothing is probed when the tab opens.
+- **Budget Dashboard (#628)**: new `GET /dsh-image-gen/spend` returns today's spend, a zero-filled 7-day series, provider/model breakdowns and the most expensive recent generations (no local paths), behind the trusted-local/session gates. Settings → Budget shows totals, daily-limit progress and top spenders.
+- **Gallery Search & Favorites (#629)**: prompt search, provider/model filters, recency sort, local favorites and one-click "Open in Studio" handoff.
+- **Edit-Capable Model Registry (#630/#631/#632)**: the registry now includes FLUX Kontext dev, Ideogram V3, Qwen-Image, Seedream V4, GPT Image 1 and Gemini 2.5 Flash Image. `edit_image` routes instruction edits to FLUX Kontext and Gemini with model-aware payloads, the auto-router selects models by registry capabilities with alternatives and cost estimates, and `select_image_model` returns size/count-aware total costs.
+
+### Changed
+- **Client Bundle Budget (#569 follow-up)**: with owner approval the budget moved from 70% to 80% of the 262,144-byte Store limit (>20% headroom preserved) to ship the new surfaces; the Store limit remains the hard ceiling.
+- **Documentation**: README (EN/RU/ZH) gained the Auto Routing, Diagnostics & Budget section; DESIGN.md documents the 0.12.43 block (R9).
+
 ## [0.12.42] - 2026-12-11
 
 ### Security
