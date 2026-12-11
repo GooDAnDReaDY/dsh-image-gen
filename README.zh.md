@@ -1,8 +1,8 @@
 # 📦 @goodandready/dsh-image-gen
 
-**当前版本：`0.12.43`**（与 `package.json` 同步，#563）
+**当前版本：`0.12.44`**（与 `package.json` 同步，#563）
 
-> 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 50 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 66 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
+> 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 51 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 67 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
 
 <table align="center">
   <tr>
@@ -51,7 +51,7 @@ dsh plugin add @goodandready/dsh-image-gen
 |---|---|---|
 | `minimal`（默认） | 3 | `generate_image`、`edit_image`、`inspect_image_quality`，节省约 8,000 提示词 token |
 | `all` | **50** | 以下完整注册表 |
-| `all` + 可选工具集 | **66** | 追加 recipes / capabilities / profiles / staging / queue / variants / lineage / designExport |
+| `all` + 可选工具集 | **67** | 追加 recipes / capabilities / profiles / staging / queue / variants / lineage / designExport |
 | `custom` | 任意 | 由设置中的布尔开关精细控制 |
 
 ---
@@ -66,11 +66,12 @@ dsh plugin add @goodandready/dsh-image-gen
 | `vary_image` | 保留构图的可控变体生成 |
 | `remix_image` | 可控重混，支持去噪强度、样式与几何保持 |
 
-### 编辑与增强（11）
+### 编辑与增强（12）
 | 工具 | 说明 |
 |---|---|
 | `edit_image` | 定向编辑 / inpainting，自动上下文检索原图 |
 | `upscale_image` | 2x/4x 分辨率放大 |
+| `productionize_image` | 一次生成多尺寸/多格式资产，可选 AI 放大与去背，并输出 JSON 清单 |
 | `remove_background` | 背景移除，输出透明 PNG |
 | `compare_images` | 逐像素对比两张图像 |
 | `blend_images` | 多图加权融合 |
@@ -136,7 +137,7 @@ dsh plugin add @goodandready/dsh-image-gen
 | `sketch_to_image` | 草图上色成图 |
 | `generate_responsive_mockups` | Mobile/Tablet/Desktop 自适应三件套 |
 
-### 可选工具集（+16，共 66）
+### 可选工具集（+16，共 67）
 | 工具 | 工具集 | 说明 |
 |---|---|---|
 | `run_image_recipe` / `manage_image_recipes` | recipes | 顺序多步配方管线 |

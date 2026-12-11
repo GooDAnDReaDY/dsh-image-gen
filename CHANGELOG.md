@@ -1,3 +1,13 @@
+## [0.12.44] - 2026-12-11
+
+### Added
+- **Queue Visibility & Control (#636)**: `GET /dsh-image-gen/queue` lists every batch with a progress summary, and `POST` supports `cancel`, `retry` and `process` (the latter runs with the registered-tool executor, so no item can be marked successful without a real tool run). Studio gains a collapsed Queue panel with progress, failed-item details and Process/Cancel/Retry controls, polling every 5 s only while open.
+- **`productionize_image` (#637)**: one call produces a production set — responsive widths, PNG/WebP/JPEG variants, optional FAL AI upscale and BiRefNet background removal, atomic 0600 writes and a JSON manifest with source metadata, hashes and AI step costs. Implemented in `lib/tools/productionize.js`.
+
+### Changed
+- **Registry Counts**: the processing group gains one tool — `all` = 51 and `all` + opt-in toolsets = 67 (`minimal` stays 3). README (EN/RU/ZH), AGENTS, config schema, DESIGN and the count tests are synchronized.
+- **Bundle**: `lib/client.js` is 206,247 bytes (78.7% of the Store limit) after the Queue panel; the 80% hard gate passes with 3,468 bytes of headroom.
+
 ## [0.12.43] - 2026-12-11
 
 ### Added

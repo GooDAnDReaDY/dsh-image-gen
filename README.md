@@ -130,7 +130,7 @@
 
 ## ⚡ Overview
 
-**`@goodandready/dsh-image-gen`** is a premier graphic generation and visual processing suite for DeepSeek Harness. It equips autonomous agents with an extensible set of tools for image generation, transformation, background removal, upscaling, vectorization, multi-reference blending, and quality inspection across 8 generative backends. The registry ships **50 tools** in the `all` profile (3 in `minimal`; up to 66 with opt-in toolsets).
+**`@goodandready/dsh-image-gen`** is a premier graphic generation and visual processing suite for DeepSeek Harness. It equips autonomous agents with an extensible set of tools for image generation, transformation, background removal, upscaling, vectorization, multi-reference blending, and quality inspection across 8 generative backends. The registry ships **51 tools** in the `all` profile (3 in `minimal`; up to 67 with opt-in toolsets).
 
 ---
 
@@ -173,6 +173,7 @@
 * **`vary_image`**: Controlled variation generation preserving composition (#143, #144).
 * **`remove_background`**: Extract subject with transparent PNG output (FAL BiRefNet / Rembg).
 * **`upscale_image`**: 2x / 4x super-resolution with clarity reconstruction.
+* **`productionize_image`**: One call turns a source image into a production set — responsive widths, PNG/WebP/JPEG variants, optional AI upscale and background removal, plus a JSON manifest with provenance.
 * **`vectorize_image`**: Convert raster graphics to clean scalable SVG vectors with palette quantization.
 * **`blend_images`**: Multi-reference composition mixing.
 * **`generate_image_pack`**: Simultaneous multi-aspect ratio rendering with graceful partial recovery.
