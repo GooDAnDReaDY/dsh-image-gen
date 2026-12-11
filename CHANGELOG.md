@@ -1,3 +1,21 @@
+## [0.12.41] - 2026-12-11
+
+### Security
+- **Canvas Route Authorization (#598)**: `/dsh-image-gen/canvas/state` (GET/POST) and `/canvas/clear` (POST) now enforce the same connection-level authorization gates as the studio routes; writes additionally require a matching Origin. The canvas mirror accepts only bounded client ids and keeps at most 32 entries (12 h TTL).
+- **Mapped-Address SSRF (#599)**: IPv4-mapped IPv6 literals — including the hexadecimal form WHATWG URL emits (`[::ffff:7f00:1]`) — are normalized to dotted IPv4 before loopback/private/cloud-metadata checks.
+- **Gemini Base URL Policy (#600)**: `geminiBaseURL` now follows the same policy as other provider URLs (official Google domains, loopback/LAN, arbitrary relays only with `allowCustomBaseUrl`; metadata/link-local always blocked). The settings-service adapter applies the same validation as `PUT /config`.
+
+### Fixed
+- **Released-State Gates (#595)**: `pack-check` no longer exits early when the package version equals the latest tag — bundle budget, per-file Store limit and `npm pack` contents are always verified.
+- **Legacy Toolset Idempotency (#597)**: `toolsets.modelMatrix`/`inspiration` no longer duplicate tools already registered by the design/creative groups, which previously aborted plugin load with `tool "..." is already registered`.
+- **Fallback Integrity (#601)**: `{ok:false}` subscription results are treated as failed attempts; empty payloads throw instead of producing 0-byte "successful" artifacts; user aborts no longer cascade to another provider.
+- **Plugin Manager Configure (#602)**: `plugins.row.config` registers under `@goodandready/dsh-image-gen#dsh-image-gen`, matching the host `rowConfigKey(bundle, rowId)` contract.
+- **Image Card Actions (#603)**: card actions use `sessions.binding(sessionId)` (SessionListState has no `current`) and surface delivery errors in the card instead of a silent no-op.
+- **Provider Identity (#604)**: UI provider ids map to server generator keys (`openai`→`custom`, `comfy`→`local`, `subscription`→`codex`) in the composer pill, studio and model matrix.
+
+### Changed
+- **npm Pack Test Portability (#596)**: the bundled-skill packaging test normalizes both npm 10/11 array output and npm 12 object output, keeping `npm test` green on the current npm.
+
 ## [0.12.40] - 2026-12-04
 
 ### Added
