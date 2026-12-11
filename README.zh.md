@@ -1,6 +1,6 @@
 # 📦 @goodandready/dsh-image-gen
 
-**当前版本：`0.12.41`**（与 `package.json` 同步，#563）
+**当前版本：`0.12.42`**（与 `package.json` 同步，#563）
 
 > 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 50 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 66 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
 
@@ -79,7 +79,7 @@ dsh plugin add @goodandready/dsh-image-gen
 | `generate_ui_asset` | 图标 / 贴纸 / Hero 横幅，负空间构图 + 透明背景 |
 | `generate_theme_pair` | 亮/暗主题成对生成 + 响应式 HTML/CSS 片段 |
 | `generate_spritesheet` | 精灵图集与 CSS 动画 |
-| `generate_pwa_icons` | 完整 PWA 图标规格 + manifest |
+| `generate_pwa_icon_suite` | 完整 PWA 图标规格 + manifest |
 | `generate_seamless_pattern` | 无缝平铺图案 |
 | `search_inspiration_prompts` | 内置 970+ 离线灵感提示词目录 |
 
@@ -118,7 +118,7 @@ dsh plugin add @goodandready/dsh-image-gen
 | `optimize_vector_svg` | SVG 清理、规范 viewBox、导出 React TSX |
 | `export_asset_pack` | 完整 Web/PWA 资产包 |
 
-### 工作区与画布（4）
+### 工作区与画布（6）
 | 工具 | 说明 |
 |---|---|
 | `save_image_to_workspace` | 内容寻址工作区导出 |

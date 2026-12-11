@@ -1,3 +1,26 @@
+## [0.12.42] - 2026-12-11
+
+### Security
+- **Reference URL Policy (#606)**: `resolveSource` now reuses the shared download guard — loopback/private-LAN/cloud-metadata targets are blocked by default, redirects (max 3) are followed manually and re-validated per hop, and private targets require the active local provider.
+- **Read-Only Design Export (#605)**: `GET /design/export` no longer writes OpenDesign files; project export requires the write-gated POST path.
+
+### Fixed
+- **Bounded Provider Requests (#607)**: submit/poll/result/download/upload calls use per-phase timeouts; a hung gateway can no longer stall a turn.
+- **Poll Reliability (#608)**: Replicate polling surfaces HTTP errors immediately, polling sleeps are abort-aware, and abort listeners no longer accumulate per iteration.
+- **Cache Truth (#609)**: reads and writes share one key builder (model, loras, reference strength, watermark, size), cache writes are atomic (0600), and the L1 cache is bounded to 192 MB / 64 entries.
+- **Single Rate Card (#610)**: estimates and spend resolve through `RATE_CARD`; Replicate/custom costs are model-aware instead of flat placeholders.
+- **Honest Batches (#611)**: batch items succeed only when a registered tool actually ran; running items are cancellable; a missing executor fails explicitly.
+- **Async Cancellation (#612)**: async tasks own an AbortController, cancellation stops provider polling, and timers/registry are disposed with the plugin.
+- **ComfyUI Upload (#613)**: a failed source upload is fatal instead of silently switching workflows.
+- **Settings Truth (#617)**: save/reset honor the `Promise<boolean>` contract, reset uses `unset`, and Overridden/Reset badges derive from the raw user layer.
+- **Client Surfaces (#618)**: CSS is injected on apply and removed on dispose, Gallery receives a translator, locale access uses `bind(NS)`, and the updater waits the full 10-minute server window.
+- **Accessibility & Cleanup (#619)**: modals expose dialog semantics, Escape and focus traps; previews, slider, canvas and provider pill are keyboard/aria reachable; dead code removed.
+- **Deployment Docs (#620)**: `AGENTS.md` documents port 3080, the system-level unit and 401/404 acceptance instead of the foreign Vite server on 5173.
+
+### Changed
+- **Test Truth (#614–#616)**: smoke executes all 66 tools offline, batch tests call the real tool, server source-text assertions were replaced with behavior tests, test artifacts stay in temp directories, `eslint` is a local devDependency, and `DSH_HOME` is restored.
+- **Documentation & Line Standard (#621)**: standalone dated 0.12.39 CHANGELOG section, README.zh registry parity, code-derived DESIGN status/counts/bundle, and an 800-line standard with tracked exceptions; network-address and URL-policy helpers were split out of `security.js`.
+
 ## [0.12.41] - 2026-12-11
 
 ### Security
@@ -21,15 +44,15 @@
 ### Added
 - Added GitHub Star + Issue CTA banner in `README.zh.md` (#589) and `⭐ Star on GitHub` (`settings.starRepo`) CTA link in SettingsCard footer bar (`src/client/90-settings-card.js`) (#591).
 
-## [0.12.38] - 2026-11-17
-
-## 0.12.39
+## [0.12.39] - 2026-12-01
 
 - Fix(build): пустые `catch` в сгенерированном `lib/client.js` устранены — источники логируют через `console.debug`, а `scripts/build-client.mjs` нормализует пустые catch и `.catch(<param>=>{})` в бандле (preflight FAIL=0) (Fixes: #584).
 - Fix(scripts): пустой `catch(e){}` в `scripts/publish-github.sh` теперь сообщает об ошибке разбора.
 - Refactor: `lib/security.js` 822 → 738 строк, санитайзеры SVG/CSS вынесены в `lib/svg-sanitize.js`; `lib/providers.js` 815 → 796, lossless-JSON вынесен в `lib/providers/json-safe.js` (Fixes: #586).
 - Chore: удалены мёртвые экспорты `getProviderCallState` и `getLiveProgressStats` вместе с test-only покрытием (Fixes: #585).
 - Docs: кириллица в slug-регексе задокументирована как функциональные данные промпта, а не UI-локализация (Fixes: #587).
+
+## [0.12.38] - 2026-11-17
 
 ### Fixed
 - **Patch-Only Release Validator (#568)**: `pack-check` now mechanically enforces the documented patch-only rule — the package version must be exactly one patch increment above the highest published tag (or a clean minor-line start); larger jumps fail the build. The byte-identical `0.11.15`/`0.11.16` CHANGELOG duplicate was removed.
