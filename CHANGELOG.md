@@ -1,3 +1,9 @@
+## 0.12.47 (2026-12-14)
+
+- Fix: provider-level `MODEL_CAPABILITIES` связан с `CAPABILITY_REGISTRY` картой `MATRIX_REGISTRY_MODELS`; `test/model-matrix-consistency.test.mjs` проверяет существование строки реестра и покрытие ratios (#633).
+- Fix: в реестр добавлены реальные модели из RATE_CARD: `black-forest-labs/flux-schnell`, `seedream-3.0`, generic custom `default`.
+- Docs: DESIGN фиксирует связку matrix↔registry.
+
 ## [0.12.44] - 2026-12-11
 ## 0.12.46 (2026-12-12)
 - Fix: provider-level `MODEL_CAPABILITIES` связан с `CAPABILITY_REGISTRY` явной картой `MATRIX_REGISTRY_MODELS`; `test/model-matrix-consistency.test.mjs` проверяет, что каждый provider/defaultModel указывает на существующую строку реестра, а ratios не шире реестра (#633).
