@@ -1,4 +1,14 @@
 ## [0.12.44] - 2026-12-11
+## 0.12.46 (2026-12-12)
+- Fix: provider-level `MODEL_CAPABILITIES` связан с `CAPABILITY_REGISTRY` явной картой `MATRIX_REGISTRY_MODELS`; `test/model-matrix-consistency.test.mjs` проверяет, что каждый provider/defaultModel указывает на существующую строку реестра, а ratios не шире реестра (#633).
+- Fix: в реестр добавлены реальные модели, уже присутствовавшие в RATE_CARD: `black-forest-labs/flux-schnell` (Replicate) и `seedream-3.0`.
+- Docs: DESIGN фиксирует связку matrix↔registry.
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
+
+## 0.12.45 (2026-12-12)
+
+- Compat: диапазоны совместимости с ядром расширены до `>=0.2.1-rc.2 <0.4.0-0`, пиры `@deepseek-ai/dsh-*` — `>=0.3.0-alpha.1 <0.4.0-0`. Проверено установкой в чистый профиль dsh 0.3.0-alpha.1.
 
 ### Added
 - **Queue Visibility & Control (#636)**: `GET /dsh-image-gen/queue` lists every batch with a progress summary, and `POST` supports `cancel`, `retry` and `process` (the latter runs with the registered-tool executor, so no item can be marked successful without a real tool run). Studio gains a collapsed Queue panel with progress, failed-item details and Process/Cancel/Retry controls, polling every 5 s only while open.
