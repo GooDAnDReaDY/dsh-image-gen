@@ -136,7 +136,7 @@
 
 ### Fixed
 - **Async Task Eviction Safety (#558)**: the async task registry no longer evicts the oldest entry when it is still queued/processing — only terminal tasks are evicted; a registry full of live tasks rejects creation with a descriptive error instead of orphaning a running task.
-- **Vault Deletion Containment (#559)**: default deletion roots narrowed to `DSH_HOME` + session cwd; `/dsh-image-gen/design/export` resolves workspace-relative references only against an explicit `cwd` parameter (never the server process CWD); hardcoded `/home/vadim` replaced with `os.homedir()`.
+- **Vault Deletion Containment (#559)**: default deletion roots narrowed to `DSH_HOME` + session cwd; `/dsh-image-gen/design/export` resolves workspace-relative references only against an explicit `cwd` parameter (never the server process CWD); hardcoded user home path replaced with `os.homedir()`.
 - **Design Export SVG Passthrough (#562)**: SVG markup forwarded to Figma/Penpot clipboard payloads is hardened — `<script>` blocks, event-handler attributes, `<foreignObject>` and script-style URIs are stripped.
 
 ### Security
