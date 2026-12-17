@@ -163,7 +163,7 @@
 * **`translate_image_text` (#454)**: Translate in-image typography into Russian, English, or Chinese with grounding/OCR text detection, automated background inpainting mask generation to cleanly erase source text, and typography re-rendering with matching coordinates, color, and font metrics.
 * **`render_wireframe_asset` (#455)**: Transform rough wireframes, whiteboard sketches, or UI mockups into high-fidelity design assets using curated design system presets (`modern_saas`, `dark_glassmorphism`, `brutalist`, `apple_minimal`) and calibrated layout preservation fidelity.
 * **`generate_drawio_diagram` (#451)**: Generate editable Draw.io / diagrams.net (`.drawio` / `mxfile` XML) architectural schemes and workflows with clean standalone SVG vector preview. Supports 5 aesthetic themes (`light`, `dark`, `blueprint`, `corporate`, `nord`), 10 node shapes (rounded, rectangle, ellipse, diamond, cylinder, cloud, actor, hexagon, parallelogram, step), connector routing (orthogonal, straight, curved, dashed, bidirectional), and automatic topological layout (`horizontal`, `vertical`, `grid`, `tree`). Includes clipboard snippets for Figma and Penpot.
-* **`generate_image`**: Generate images with pluggable providers, reproducible seeds, aspect ratios, character & subject consistency binding (`reference_image`, `reference_strength`: 0.1–1.0 with FLUX Redux, Seedream, Midjourney `--cref`, Replicate), safe multi-turn context compaction guard (#456), curated style presets (`photorealistic`, `anime`, `isometric_3d`, `pixel_art`, `cinematic`, `minimalist_vector`, `claymation`, `cyberpunk`, `analog_film`, `oil_painting`), negative prompt filtering with automated natural-language fallback adapter for non-negative models (DALL-E, FLUX), and precision inference tuning (`steps`: 1–150, `guidance_scale`: 1–30, `sampler_name`: `euler`, `dpmpp_2m`, etc.)., reproducible seeds, aspect ratios, curated style presets (`photorealistic`, `anime`, `isometric_3d`, `pixel_art`, `cinematic`, `minimalist_vector`, `claymation`, `cyberpunk`, `analog_film`, `oil_painting`), negative prompt filtering with automated natural-language fallback adapter for non-negative models (DALL-E, FLUX), and precision inference tuning (`steps`: 1–150, `guidance_scale`: 1–30, `sampler_name`: `euler`, `dpmpp_2m`, etc.).
+* **`generate_image`**: Generate images with pluggable providers, reproducible seeds, aspect ratios, character & subject consistency binding (`reference_image`, `reference_strength`: 0.1–1.0 with FLUX Redux, Seedream, Midjourney `--cref`, Replicate), safe multi-turn context compaction guard (#456), curated style presets (`photorealistic`, `anime`, `isometric_3d`, `pixel_art`, `cinematic`, `minimalist_vector`, `claymation`, `cyberpunk`, `analog_film`, `oil_painting`), negative prompt filtering with automated natural-language fallback adapter for non-negative models (DALL-E, FLUX), and precision inference tuning (`steps`: 1–150, `guidance_scale`: 1–30, `sampler_name`: `euler`, `dpmpp_2m`, etc.).
 * **`set_style_anchor` (#283)**: Lock session visual identity (subject, outfit, medium, color palette, lighting) for consistent multi-turn generation.
 * **`generate_ui_asset` (#284)**: Layout-aware UI asset generator for icons, stickers, badges, spot graphics, and heroes with negative space constraints (`isolated`, `centered`, `left_empty`, `right_empty`, `top_empty`, `bottom_empty`) and auto-transparency.
 * **`generate_style_matrix` (#286)**: 2x2 visual benchmarking matrix exploring 4 aesthetic presets simultaneously with blind compare mode and 1-click style preset adoption.
@@ -279,6 +279,16 @@
 - **Gallery search & favorites**: the sidebar gallery filters by prompt, provider and model, sorts by recency, stars images locally and reopens them in Studio with one click.
 - **Registry-backed model choice**: `select_image_model` reports size/count-aware total cost estimates, and instruction editing routes to edit-capable models — FLUX Kontext on FAL and Gemini 2.5 Flash Image — alongside the existing inpaint/img2img paths.
 
+## ⚙️ Settings & Toolsets
+
+- The settings card exposes every managed configuration value: provider/model/key references, `watermark`, `defaultAspectRatio`, `organizeBySession`, timeouts, cache, budget, safety gates and opt-in toolset switches. Changes apply without restarting.
+- `toolsetProfile` supports `minimal` (3 core tools), `all` (51 tools) and `custom`. Enable any of `toolsetRecipes`, `toolsetCapabilities`, `toolsetProfiles`, `toolsetStaging`, `toolsetQueue`, `toolsetVariants`, `toolsetLineage` or `toolsetDesignExport` (or the nested `toolsets.*` keys in `settings.yaml`) to add the 16 opt-in tools — **67 tools** in total.
+- Workspace-relative `/dsh-image-gen/design/export` references accept only an allowed workspace `cwd`: `DSH_HOME` or a workspace root recorded in generation history.
+
+## Visual verification
+
+![dsh-image-gen visual verification](media/visual-verification.png)
+
 ## 🎨 Supported Generation Backends
 
 * **`fal`** (Default): FAL.ai queue for FLUX.1, SDXL, Clarity Upscaler, and BiRefNet.
@@ -291,7 +301,16 @@
 * **`gemini`**: Google Imagen 3 via GenAI API.
 
 > [!NOTE]
-> **SSRF Protection & Base URLs**: By default, provider endpoints (`baseURL`, `customBaseURL`, `seedreamBaseURL`, `localBaseURL`) are validated against an allowlist of official provider domains and loopback/LAN addresses. To configure custom reverse proxies or third-party gateways, enable **Allow Custom Base URLs** (`allowCustomBaseUrl: true`) in the Provider settings tab.
+> **SSRF Protection & Base URLs**: By default, provider endpoints (`baseURL`, `customBaseURL`, `seedreamBaseURL`, `localBaseURL`) are validated against an allowlist of official provider domains and loopback/LAN addresses. Downloaded provider/reference URLs are checked again after DNS resolution, redirects are revalidated hop by hop, and body reads are streamed under the configured timeout and size cap. To configure custom reverse proxies or third-party gateways, enable **Allow Custom Base URLs** (`allowCustomBaseUrl: true`) in the Provider settings tab.
+
+---
+
+## Requirements
+
+- **DeepSeek Harness (DSH):** `>=0.2.1-rc.2 <0.4.0-0`, including `0.3.0-alpha.1` and `0.3.0-rc.*` pre-releases (`engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`).
+- **Node.js:** `>=20`.
+- **Installation:** the package is a DSH profile bundle (`dsh.bundle.patch` in `cordis.patch.yml`); install it with the DSH plugin command below.
+- **Providers:** at least one configured provider is required for generation. API-key providers read credentials from DSH credentials or environment variables; local ComfyUI/Automatic1111 and `dsh-subscriptions` providers need no API key in this plugin.
 
 ---
 

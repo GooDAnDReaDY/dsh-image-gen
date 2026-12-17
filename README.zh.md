@@ -1,6 +1,6 @@
 # 📦 @goodandready/dsh-image-gen
 
-**当前版本：`0.12.47`**（与 `package.json` 同步，#563）
+**当前版本：`0.12.48`**（与 `package.json` 同步，#563）
 
 > 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 51 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 67 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
 
@@ -35,6 +35,15 @@
 - **画廊搜索与收藏**：侧边栏画廊支持按提示词、提供商、模型筛选与排序，可本地收藏并一键在 Studio 中重新打开。
 - **基于注册表的模型选择**：`select_image_model` 返回按尺寸与数量估算的总费用；指令式编辑会路由到支持编辑的模型（FAL 的 FLUX Kontext、Gemini 2.5 Flash Image），并保留现有 inpaint/img2img 路径。
 
+## 🧩 环境要求
+
+- **DeepSeek Harness (DSH)：** `>=0.2.1-rc.2 <0.4.0-0`，包括 `0.3.0-alpha.1` 与 `0.3.0-rc.*` 预发布版本。
+- **Node.js：** `>=20`。
+- **安装：** 本包是 DSH 配置 bundle 层（`cordis.patch.yml` 中的 `dsh.bundle.patch`），使用下方 DSH 插件命令安装。
+- **提供商：** 至少配置一个生成提供商；API 密钥来自 DSH credentials 或环境变量；本地 ComfyUI/Automatic1111 与 `dsh-subscriptions` 提供商无需在此插件中配置 API 密钥。
+
+---
+
 ## 📦 安装
 
 ```bash
@@ -50,13 +59,21 @@ dsh plugin add @goodandready/dsh-image-gen
 | 配置文件 | 工具数量 | 说明 |
 |---|---|---|
 | `minimal`（默认） | 3 | `generate_image`、`edit_image`、`inspect_image_quality`，节省约 8,000 提示词 token |
-| `all` | **50** | 以下完整注册表 |
+| `all` | **51** | 以下完整注册表 |
 | `all` + 可选工具集 | **67** | 追加 recipes / capabilities / profiles / staging / queue / variants / lineage / designExport |
 | `custom` | 任意 | 由设置中的布尔开关精细控制 |
 
 ---
 
-## 🛠️ 完整工具注册表（50 个）
+## ⚙️ 设置与可选工具集
+
+- 设置卡片暴露所有受管配置项：提供商/模型/密钥引用、`watermark`、`defaultAspectRatio`、`organizeBySession`、超时、缓存、预算、安全门禁以及可选工具集开关。保存后无需重启即可生效。
+- `toolsetProfile` 支持 `minimal`（3 个核心工具）、`all`（51 个工具）和 `custom`。开启 `toolsetRecipes`、`toolsetCapabilities`、`toolsetProfiles`、`toolsetStaging`、`toolsetQueue`、`toolsetVariants`、`toolsetLineage` 或 `toolsetDesignExport`（或在 `settings.yaml` 中使用嵌套 `toolsets.*`）可追加 16 个可选工具 —— 共 **67** 个。
+- `/dsh-image-gen/design/export` 的工作区相对引用只接受允许的 `cwd`：`DSH_HOME` 或生成历史中记录的 workspace 根目录。
+
+---
+
+## 🛠️ 完整工具注册表（51 个）
 
 ### 核心生成（4）
 | 工具 | 说明 |

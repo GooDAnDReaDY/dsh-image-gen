@@ -334,11 +334,28 @@ graph LR
 
 ---
 
+## 🧩 Требования
+
+- **DeepSeek Harness (DSH):** `>=0.2.1-rc.2 <0.4.0-0`, включая предрелизы `0.3.0-alpha.1` и `0.3.0-rc.*`.
+- **Node.js:** `>=20`.
+- **Установка:** пакет является bundle-слоем профиля DSH (`dsh.bundle.patch` в `cordis.patch.yml`); установка выполняется штатной командой DSH ниже.
+- **Провайдеры:** для генерации нужен хотя бы один настроенный провайдер. API-ключи берутся из credentials DSH или переменных окружения; локальные ComfyUI/Automatic1111 и провайдеры `dsh-subscriptions` не требуют API-ключа в этом плагине.
+
+---
+
 ## 📦 Быстрая установка
 
 ```bash
 dsh plugin --profile web add @goodandready/dsh-image-gen
 ```
+
+---
+
+## ⚙️ Настройки и наборы инструментов
+
+- Карточка настроек показывает все управляемые параметры: провайдера/модель/ссылки на ключи, `watermark`, `defaultAspectRatio`, `organizeBySession`, таймауты, кэш, бюджет, защиту от зацикливания и переключатели opt-in toolsets. Изменения применяются без перезапуска.
+- `toolsetProfile` поддерживает `minimal` (3 базовых инструмента), `all` (51 инструмент) и `custom`. Включите `toolsetRecipes`, `toolsetCapabilities`, `toolsetProfiles`, `toolsetStaging`, `toolsetQueue`, `toolsetVariants`, `toolsetLineage` или `toolsetDesignExport` (либо вложенные ключи `toolsets.*` в `settings.yaml`), чтобы добавить 16 дополнительных инструментов — всего **67**.
+- Для относительных ссылок `/dsh-image-gen/design/export` допустим только разрешённый `cwd` рабочей области: `DSH_HOME` или корень, записанный в историю генераций.
 
 ---
 
@@ -351,9 +368,14 @@ dsh-image-gen:
   apiKeyEnv: FAL_API_KEY                 # Переменная окружения для ключа
   defaultSize: landscape_4_3             # square_hd | landscape_4_3 | landscape_16_9 | portrait_4_3 | portrait_16_9
   defaultFormat: png                     # png | jpeg | webp
+  defaultAspectRatio: square             # Запасное соотношение сторон
+  watermark: default                     # default | off | on
+  organizeBySession: true                # Сохранять в assets/images/<sessionSlug>/
   cacheBySeed: true                      # Детерминированное кэширование повторных запросов
   pruneDays: 30                          # Автоочистка файлов и sidecar старше 30 дней
   outputDir: generated/images            # Каталог сохранения готовых изображений
+  toolsetProfile: all                    # minimal | all | custom
+  toolsetRecipes: false                  # opt-in: recipes / capabilities / profiles / staging / queue / variants / lineage / designExport
 ```
 
 ---
