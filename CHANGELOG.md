@@ -1,3 +1,7 @@
+## 0.12.49 (2026-12-19)
+
+- **DSH 0.3 Desktop Cookie (#667)**: write routes and updater accept loopback requests carrying the host-verified `dsh-desktop-session` cookie without Origin/Referer; legacy guards remain.
+
 ## 0.12.48 (2026-12-17)
 
 ### Security
