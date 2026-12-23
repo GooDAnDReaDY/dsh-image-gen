@@ -1,3 +1,17 @@
+## 0.12.50 (2026-12-23)
+
+### Added
+- **Quality Autopilot (#672)**: `executeWithQualityGate` now uses bounded defect-aware retry strategies — reseed on `blank_or_solid_frame`/`corrupt_buffer`, same-seed corrective prompt (`crisp focus, clean details, high quality, no artifacts`) on `low_score`/`vision_rejected` — keeps the best-scoring attempt when all attempts are exhausted, preserves `exhausted`/`budgetExceeded` flags, and records `attemptsLog`, `bestAttempt`, `bestScore`, `threshold`, and `autopilot` in `qualityReport`. `generate_image` accepts optional `quality_min_score` (0–1; default 0.5) and appends a compact Quality Autopilot summary when retries occur. History entries persist `latencyMs`, `qualityScore`, `qualityPassed`, `qualityAttempts`, and `qualityRerolls`.
+- **Adaptive Router 2.0 (#673)**: new `lib/adaptive-router.js` classifies provider failures (`rate_limit`, `timeout`, `server_error`, `auth`, `quota`, `network`, `policy`, `invalid_request`, `aborted`, `other`), stores sanitized failure events in `$DSH_HOME/dsh-image-gen/router-health.json` via locked atomic 0600 writes (best-effort, bounded), and aggregates history + failures + cooldowns into provider/model health. `resolveOptimalProvider({ health })` skips cooling/circuit-open candidates when healthy alternatives exist, applies health score adjustments with a 3-sample guard, preserves `semanticRouting` overrides and unchanged no-health behavior, and returns `adaptive` metadata + reasoning. `executeWithFallback` records failure telemetry and expands consecutive-failure cooldowns (429/quota 60s, 5xx/timeout 30s, network 15s, capped 5m).
+- **Diagnostics routing health (#673)**: protected `GET /dsh-image-gen/diagnostics/health` returns the local health snapshot (`ok`, `generatedAt`, `windowMs`, `providers`, `models`, `summary`) with `isTrustedLocalRequest` + session rejection and `Cache-Control: no-store`. Diagnostics tab gains an explicit 🧭 Routing health button and compact provider status/latency/failure/cooldown view; no request runs on mount. Added EN/ZH `diagnostics.health` key and created the corresponding `dsh-russian-lang` translation issue.
+
+### Fixed
+- **Updater profile fallback honors DSH_HOME (#674)**: `lib/updater.js` now resolves the default profile directory from `$DSH_HOME/profiles/web` (with `DSH_PROFILE_DIR` still taking precedence) instead of always falling back to `~/.dsh/profiles/web`; reported by mechanical preflight for the 0.12.50 block.
+
+### Changed
+- **Settings hints**: several long settings hints were shortened while preserving meaning to keep `lib/client.js` within the 80% bundle budget (`209,476` bytes ≤ `209,715`).
+- **Tests**: `test/quality-autopilot-672-673.test.mjs` covers autopilot policy/best-attempt/budget behavior, generation+history metrics, failure classification/journal/permissions, health aggregation, adaptive selection/override compatibility, protected diagnostics route, auto-route integration, and Diagnostics client wiring.
+
 ## 0.12.49 (2026-12-19)
 
 - **DSH 0.3 Desktop Cookie (#667)**: write routes and updater accept loopback requests carrying the host-verified `dsh-desktop-session` cookie without Origin/Referer; legacy guards remain.
