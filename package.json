@@ -40,7 +40,9 @@
     "LICENSE",
     "README.ru.md",
     "README.zh.md",
-    "media/visual-verification.png"
+    "media/visual-verification.png",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "license": "MIT",
   "engines": {
@@ -80,7 +82,8 @@
     "build:client": "node scripts/build-client.mjs",
     "publish:github": "bash scripts/publish-github.sh",
     "build:client:check": "node scripts/build-client.mjs --check",
-    "pack:check": "node scripts/pack-check.mjs"
+    "pack:check": "node scripts/pack-check.mjs",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "publishConfig": {
     "access": "public"
