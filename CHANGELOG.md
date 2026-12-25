@@ -1,6 +1,23 @@
-## 0.12.50 (2026-12-23)
+## 0.12.51 (2026-12-25)
 
 ### Added
+- **In-Card Visual Annotation Editor (#680)**: InpaintCanvas adds Box and Arrow tools alongside brush/eraser; annotations are numbered, normalized to 0..1, clipped/validated, included in undo/clear/invert snapshots, and sent as structured JSON alongside the mask in the typed `edit_image` instruction. Added EN/ZH `inpaint.box`, `inpaint.arrow` and created `dsh-russian-lang` issue #724; bundle remains inside the 80% budget.
+- **Semantic + Visual Vault Search (#681)**: new `lib/vault-search.js` scores vault prompts/providers/models/styles/aspects with stopwords and synonym concepts, adds 64-bit perceptual dHash similarity (`GET /dsh-image-gen/vault?similarTo=...`), strips path-like fields from responses, rejects symlink escapes via realpath containment, and adds the Vault "Find similar" control with EN/ZH `vault.findSimilar`/`vault.similarResults`.
+- **Replay & Provenance Kit (#682)**: `get_image_replay_payload` accepts `format: 'kit'` (portable `dsh-image-gen/replay-kit` v1 manifest with sanitized params/lineage and asset hashes) and `kit` input for validation/normalization with plugin-version drift and asset-hash warnings; no new tools or tool-count changes.
+
+### Fixed
+- **`save_image_to_workspace` canonical attachment API (#683)**: reads `sha256:` attachments via `ctx.attachments.readImage` (current DSH AttachmentStore) and falls back to `deps.resolveSource`; legacy `get`/`read` helpers remain only as compatibility fallback.
+- **Config GET side effect (#684)**: `GET /dsh-image-gen/config` no longer clears provider cooldowns; only a successful PUT config save resets cooldown state (#541).
+- **Cache identity across fallback and autopilot reseed (#685)**: `generate_image` now writes cache/history entries with the original request-identity cache key, so fallback providers and reseeded quality retries are served from cache on the next identical request while history still records the actual provider/model/seed.
+- **History and lineage path sanitization (#686)**: shared `stripPathFields` removes local path/root/dir fields and host-path `reference_image` values from `/history`, `/lineage` and vault responses.
+- **Zero-cost provider budget reservation (#687)**: removed the `|| 0.02` per-attempt floor that falsely reserved budget for local/subscription providers priced at $0.
+- **Replay kit path-like prompt round-trip (#688)**: exported kits sanitize path-like prompts in top-level and lineage nodes so `validateReplayKit` accepts the plugin's own exports without leaking host paths.
+- **DSH slot translator compatibility (#692)**: `resolveTranslator` wraps DSH `t(key, params)` and no longer forwards fallback strings as interpolation params, fixing the Image Studio/Vault ErrorBoundary crash on `{n} items`/queue placeholders.
+- **Package size gate (#689)** and **dependency audit (#659)**: visual verification PNG optimized and `semver` override raised to `>=7.8.6` (lockfile updated); `npm run check:self` passes and `npm audit --omit=dev` reports 0 vulnerabilities.
+- **Documentation truth (#690)**: removed duplicate CHANGELOG heading and documented 0.12.51 features, API usage, compatibility and verification in EN/RU/ZH docs.
+
+## 0.12.50 (2026-12-23)
+
 ### Added
 - Vendored internal dsh-plugin-kit 0.2.1 into lib/kit/ (no runtime package dependency).
 - Standard files and scripts/dsh-plugin-check.mjs; npm run check:self.

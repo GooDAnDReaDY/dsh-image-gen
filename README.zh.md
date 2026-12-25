@@ -1,6 +1,6 @@
 # 📦 @goodandready/dsh-image-gen
 
-**当前版本：`0.12.50`**（与 `package.json` 同步，#563）
+**当前版本：`0.12.51`**（与 `package.json` 同步，#563）
 
 > 面向 DeepSeek Harness 的多提供商图像生成与视觉处理套件：智能体可通过 51 个工具（`all` 配置文件；3 个在 `minimal`；启用可选工具集最多 67 个）完成文本生图、编辑、去背、放大、矢量化、多参考融合与质量检查，覆盖 8 个生成后端。
 
@@ -19,6 +19,10 @@
 ## 🚀 亮点功能
 
 - **输入框生图服务胶囊 (`showProviderPill`, #501/#519)**：挂载于 `conversation.input.right` 插槽，无需离开聊天即可快速切换生图提供商与模型；可在设置的“常规”标签页中隐藏。
+- **卡片内视觉标注编辑器 (#680)**：Inpaint Canvas 新增矩形与箭头工具、编号归一化标注、撤销/清空/反转支持，并在 `edit_image` 指令中随蒙版发送结构化 JSON 标注。
+- **Vault 语义与视觉搜索 (#681)**：按语义与同义词扩展排序，支持 `?similarTo=<attachmentId>` 的 dHash 感知相似度检索，并在素材检查器中提供 **Find similar** 操作，响应自动移除本地路径字段。
+- **Replay & Provenance Kit (#682)**：`get_image_replay_payload` 支持 `format: "kit"` 导出可移植的 `dsh-image-gen/replay-kit` v1 清单，并接受 `kit` 输入进行校验（版本漂移与资产哈希缺失警告）。
+- **审计修复 (#683-#690)**：规范 `save_image_to_workspace` 附件读取、GET config 不再重置 cooldown、fallback/reseed 缓存键一致、history/lineage 路径清理、免费提供商预算修正、replay 提示词清理及依赖/打包卫生。
 - **交互式 A/B 对比滑块 (#499)**：支持鼠标与触控的“前后对比”分割滑块，用于面部修复、局部重绘、风格重混的直观对比。
 - **版本历史轮播 (#500)**：卡片内 `< v1 / N >` 版本导航，浏览器 `localStorage` 本地持久化（每张卡片上限 20 个版本）。
 - **交互式生成审批闸门 (#450)**：计费生成前在聊天中展示计划（提示词、提供商、预估费用）并等待确认；超时或取消不产生任何费用。

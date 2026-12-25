@@ -1,3 +1,9 @@
+## 🚀 Updates v0.12.51: Visual Annotation, Semantic Vault Search & Replay Kit (#680-#682)
+- **In-Card Visual Annotation Editor (#680)**: Extend the in-chat Inpaint Canvas with Box and Arrow tools, numbered normalized annotations, undo/clear/invert support, and structured JSON annotations sent with the mask in the `edit_image` instruction.
+- **Semantic + Visual Vault Search (#681)**: Vault search now ranks by meaning with synonym expansion, adds `?similarTo=<attachmentId>` perceptual dHash similarity, and exposes a **Find similar** action in the Asset Inspector with path-sanitized responses.
+- **Replay & Provenance Kit (#682)**: `get_image_replay_payload` supports `format: "kit"` to export a portable sanitized `dsh-image-gen/replay-kit` v1 manifest and accepts `kit` input for validation with version-drift and asset-hash warnings.
+- **Audit hardening (#683-#690)**: canonical `save_image_to_workspace` attachment reading, read-only GET config (no cooldown reset), stable cache keys across fallback/reseed, history/lineage path sanitization, zero-cost provider budget fix, replay prompt sanitization and dependency/package hygiene.
+
 ## 🚀 Updates v0.12.26: Composer Provider Button Visibility Setting (#519)
 - **Composer Provider Button Visibility Setting (`showProviderPill`) (#519)**: Added an accessible toggle in the General tab of Image Generation settings to show or hide the quick provider/model switcher button in the chat input composer. Changing visibility preserves configured provider, model, generation tools, and gallery capabilities without disabling the plugin.
 
