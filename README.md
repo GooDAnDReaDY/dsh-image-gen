@@ -1,4 +1,4 @@
-## 🚀 Updates v0.12.51: Visual Annotation, Semantic Vault Search & Replay Kit (#680-#682)
+## 🚀 Updates v0.12.52: Visual Annotation, Semantic Vault Search & Replay Kit (#680-#682)
 - **In-Card Visual Annotation Editor (#680)**: Extend the in-chat Inpaint Canvas with Box and Arrow tools, numbered normalized annotations, undo/clear/invert support, and structured JSON annotations sent with the mask in the `edit_image` instruction.
 - **Semantic + Visual Vault Search (#681)**: Vault search now ranks by meaning with synonym expansion, adds `?similarTo=<attachmentId>` perceptual dHash similarity, and exposes a **Find similar** action in the Asset Inspector with path-sanitized responses.
 - **Replay & Provenance Kit (#682)**: `get_image_replay_payload` supports `format: "kit"` to export a portable sanitized `dsh-image-gen/replay-kit` v1 manifest and accepts `kit` input for validation with version-drift and asset-hash warnings.
@@ -314,7 +314,7 @@
 
 ## Requirements
 
-- **DeepSeek Harness (DSH):** `>=0.2.1-rc.2 <0.4.0-0`, including `0.3.0-alpha.1` and `0.3.0-rc.*` pre-releases (`engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`).
+- **DeepSeek Harness (DSH):** `>=0.2.1-rc.2 <0.4.0-0`, including `0.3.0-alpha.1` and `0.3.0-rc.*` pre-releases (`engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`).
 - **Node.js:** `>=20`.
 - **Installation:** the package is a DSH profile bundle (`dsh.bundle.patch` in `cordis.patch.yml`); install it with the DSH plugin command below.
 - **Providers:** at least one configured provider is required for generation. API-key providers read credentials from DSH credentials or environment variables; local ComfyUI/Automatic1111 and `dsh-subscriptions` providers need no API key in this plugin.
